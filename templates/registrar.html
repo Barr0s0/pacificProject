@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Cadastro - Sistema{% endblock %}
+
+{% block content %}
+<div class="login-box">
+    <div class="logo">
+        <i class="fas fa-user-plus"></i>
+        <h2>Cadastro</h2>
+    </div>
+    
+    <form method="POST" action="{{ url_for('registrar') }}">
+        <div class="input-group">
+            <i class="fas fa-user"></i>
+            <input type="text" name="nome" placeholder="Usuário" required>
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-envelope"></i>
+            <input type="email" name="email" placeholder="Email" required>
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" name="senha" placeholder="Senha" required>
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" name="confirmar_senha" placeholder="Confirmar Senha" required>
+        </div>
+        
+        <button type="submit" class="btn">Cadastrar</button>
+        
+        <div class="register-link">
+            <p>Já tem uma conta? <a href="{{ url_for('login') }}">Faça login</a></p>
+        </div>
+    </form>
+</div>
+{% endblock %}

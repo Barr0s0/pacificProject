@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Sistema{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="header">
+        <div class="user-info">
+            <i class="fas fa-user"></i>
+            <h2>Bem-vindo, {{ nome }}!</h2>
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Sair
+        </a>
+    </div>
+
+    <div class="stats-container">
+        <div class="stats-card">
+            <div class="stats-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stats-content">
+                <h3>Usuários no Sistema</h3>
+                <p class="count">{{ total_usuarios }}</p>
+                <p>Total de usuários cadastrados</p>
+            </div>
+        </div>
+
+        <div class="stats-card">
+            <div class="stats-icon">
+                <i class="fas fa-address-book"></i>
+            </div>
+            <div class="stats-content">
+                <h3>Seus Clientes</h3>
+                <p class="count">{{ total_clientes }}</p>
+                <p>Clientes cadastrados por você</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="menu-container">
+        <h2>Menu de Clientes</h2>
+        <div class="menu-options">
+            <a href="{{ url_for('cadastrar_cliente') }}" class="menu-option">
+                <i class="fas fa-user-plus"></i>
+                <h3>Cadastrar Cliente</h3>
+                <p>Adicione novos clientes ao sistema</p>
+            </a>
+
+            <a href="{{ url_for('listar_clientes') }}" class="menu-option">
+                <i class="fas fa-list"></i>
+                <h3>Listar Clientes</h3>
+                <p>Veja todos os seus clientes cadastrados</p>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

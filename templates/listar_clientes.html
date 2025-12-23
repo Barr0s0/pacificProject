@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Listar Clientes{% endblock %}
+
+{% block content %}
+<div class="list-container">
+    <div class="list-header">
+        <h2><i class="fas fa-address-book"></i> Seus Clientes</h2>
+        <div class="header-actions">
+            <a href="{{ url_for('home') }}" class="btn btn-secondary">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="{{ url_for('cadastrar_cliente') }}" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i> Novo Cliente
+            </a>
+        </div>
+    </div>
+    
+    {% if clientes %}
+    <div class="clientes-grid">
+        {% for cliente in clientes %}
+        <div class="cliente-card">
+            <div class="cliente-header">
+                <i class="fas fa-user-circle"></i>
+                <h3>{{ cliente.nome }}</h3>
+            </div>
+            <div class="cliente-info">
+                {% if cliente.email %}
+                <p><i class="fas fa-envelope"></i> {{ cliente.email }}</p>
+                {% endif %}
+                
+                {% if cliente.telefone %}
+                <p><i class="fas fa-phone"></i> {{ cliente.telefone }}</p>
+                {% endif %}
+                
+                {% if cliente.endereco %}
+                <p><i class="fas fa-map-marker-alt"></i> {{ cliente.endereco }}</p>
+                {% endif %}
+                
+                <p class="data-cadastro">
+                    <i class="fas fa-calendar-alt"></i> 
+                    Cadastrado em: {{ cliente.data_cadastro.strftime('%d/%m/%Y') }}
+                </p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="total-clientes">
+        <p>Total de clientes: <strong>{{ clientes|length }}</strong></p>
+    </div>
+    
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-users-slash"></i>
+        <h3>Nenhum cliente cadastrado</h3>
+        <p>Você ainda não cadastrou nenhum cliente. Comece cadastrando o primeiro!</p>
+        <a href="{{ url_for('cadastrar_cliente') }}" class="btn btn-primary">
+            <i class="fas fa-user-plus"></i> Cadastrar Primeiro Cliente
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
